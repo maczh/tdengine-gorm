@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	_ "github.com/taosdata/driver-go/v3/taosSql"
+	"github.com/maczh/td-go/driver"
 	"github.com/thinkgos/tdengine-gorm/utils"
 	"gorm.io/gorm"
 	"gorm.io/gorm/callbacks"
@@ -18,7 +18,7 @@ import (
 var _ gorm.Dialector = Dialect{}
 
 // DefaultDriverName is the default driver name for TDengine.
-const DefaultDriverName = "taosSql"
+const DefaultDriverName = driver.DriverName
 
 type Dialect struct {
 	DriverName string

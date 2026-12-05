@@ -4,6 +4,8 @@ import (
 	"database/sql"
 	"fmt"
 	"math/rand"
+	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -14,12 +16,20 @@ import (
 	"gorm.io/gorm"
 )
 
-const (
-	testDb       = "gorm_test"
-	dsn          = "root:taosdata@tcp(localhost:6030)/"
-	dsnWithoutDb = dsn + "?loc=Local"
-	dsnWithDb    = dsn + testDb + "?loc=Local"
+const testDb = "gorm_test"
+
+var (
+	dsn          = testDSN()
+	dsnWithoutDb = dsn
+	dsnWithDb    = dsn + testDb
 )
+
+func testDSN() string {
+	if value := os.Getenv("TDENGINE_TEST_DSN"); value != "" {
+		return value
+	}
+	return "root:taosdata@ws(localhost:6041)/"
+}
 
 func Test_Dialect(t *testing.T) {
 	testCases := []struct {
@@ -107,7 +117,17 @@ func Test_Dialect(t *testing.T) {
 				return
 			}
 			if tc.query != "" {
-				err = db.Exec(tc.query).Error
+				if strings.HasPrefix(strings.ToLower(strings.TrimSpace(tc.query)), "select") {
+					var rows *sql.Rows
+					rows, err = db.Raw(tc.query).Rows()
+					if rows != nil {
+						if closeErr := rows.Close(); closeErr != nil && err == nil {
+							err = closeErr
+						}
+					}
+				} else {
+					err = db.Exec(tc.query).Error
+				}
 				if !tc.querySuccess {
 					if err == nil {
 						t.Errorf("Expected query to fail.")

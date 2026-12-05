@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"log"
 	"math/rand"
+	"os"
 	"time"
 
 	tdengine_gorm "github.com/thinkgos/tdengine-gorm"
@@ -15,7 +16,7 @@ import (
 	"gorm.io/gorm/clause"
 )
 
-const testDsn = "root:taosdata@/tcp(127.0.0.1:6030)"
+const defaultTestDSN = "root:taosdata@ws(127.0.0.1:6041)/"
 
 type Data struct {
 	TS    time.Time
@@ -121,8 +122,15 @@ func main() {
 	}
 }
 
+func testDSN() string {
+	if value := os.Getenv("TDENGINE_DSN"); value != "" {
+		return value
+	}
+	return defaultTestDSN
+}
+
 func createDatabase() {
-	dsnWithoutDB := testDsn + "/?loc=Local"
+	dsnWithoutDB := testDSN()
 	nativeDB, err := sql.Open(tdengine_gorm.DefaultDriverName, dsnWithoutDB)
 	if err != nil {
 		log.Fatalf("connect db error:%v", err)
@@ -137,7 +145,7 @@ func createDatabase() {
 }
 
 func connect() *gorm.DB {
-	dsn := testDsn + "/gorm_test?loc=Local"
+	dsn := testDSN() + "gorm_test"
 	db, err := gorm.Open(&tdengine_gorm.Dialect{DSN: dsn})
 	if err != nil {
 		log.Fatalf("unexpected error:%v", err)
