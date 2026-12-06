@@ -1,7 +1,7 @@
 package tests
 
 import (
-	"github.com/thinkgos/tdengine-gorm/utils"
+	"github.com/thinkgos/tdengine-gorm/v2/utils"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	"gorm.io/gorm/logger"

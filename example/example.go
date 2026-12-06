@@ -7,16 +7,16 @@ import (
 	"os"
 	"time"
 
-	tdengine_gorm "github.com/thinkgos/tdengine-gorm"
-	"github.com/thinkgos/tdengine-gorm/clause/create"
-	"github.com/thinkgos/tdengine-gorm/clause/fill"
-	"github.com/thinkgos/tdengine-gorm/clause/using"
-	"github.com/thinkgos/tdengine-gorm/clause/window"
+	tdengine_gorm "github.com/thinkgos/tdengine-gorm/v2"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/create"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/fill"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/using"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/window"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
 
-const defaultTestDSN = "root:taosdata@ws(127.0.0.1:6041)/"
+const defaultTestDSN = "root:taosdata@tcp(127.0.0.1:6030)/?serverVersion=2.6.0.12"
 
 type Data struct {
 	TS    time.Time

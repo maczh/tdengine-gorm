@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/thinkgos/tdengine-gorm/clause/create"
-	"github.com/thinkgos/tdengine-gorm/clause/fill"
-	"github.com/thinkgos/tdengine-gorm/clause/using"
-	"github.com/thinkgos/tdengine-gorm/clause/window"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/create"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/fill"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/using"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/window"
 	"gorm.io/gorm"
 )
 
@@ -28,7 +28,7 @@ func testDSN() string {
 	if value := os.Getenv("TDENGINE_TEST_DSN"); value != "" {
 		return value
 	}
-	return "root:taosdata@ws(localhost:6041)/"
+	return "root:taosdata@tcp(localhost:6030)/?serverVersion=2.6.0.12"
 }
 
 func Test_Dialect(t *testing.T) {

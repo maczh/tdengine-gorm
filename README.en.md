@@ -4,10 +4,12 @@ A TDengine dialect for [GORM](https://gorm.io/), supporting normal GORM queries 
 
 [中文文档](./README.md)
 
+This is the TDengine 2.6.x module. Import it as `github.com/thinkgos/tdengine-gorm/v2`.
+
 ## Features
 
 - Implements `gorm.Dialector` for `gorm.Open`.
-- Uses `github.com/maczh/td-go/driver` and the taosadapter WebSocket SQL interface.
+- Uses `github.com/maczh/td-go/v2/driver` and the TDengine 2.x native TCP protocol.
 - Provides `CREATE STABLE`, `USING`, `WINDOW`, `FILL`, and `SLIMIT`.
 - Disables GORM default/nested transactions and foreign-key migration behavior.
 
@@ -17,16 +19,13 @@ A TDengine dialect for [GORM](https://gorm.io/), supporting normal GORM queries 
 | --- | --- |
 | Go | 1.22+ |
 | GORM | v1.31.2 |
-| td-go | v1.0.0 |
-| TDengine 3.3.x | Verified |
-| TDengine 3.4.x | Verified |
-
-TDengine 2.6 exposes SQL WebSocket at `/rest/ws`, while `td-go/driver v1.0.0` uses `/ws`. The current `database/sql` driver therefore cannot connect directly to TDengine 2.6. This requires a configurable WebSocket path in td-go or a dedicated 2.6 driver.
+| td-go | v2.0.1 |
+| TDengine 2.6.x | Target version |
 
 ## Installation
 
 ```bash
-go get github.com/thinkgos/tdengine-gorm
+go get github.com/thinkgos/tdengine-gorm/v2
 ```
 
 ## Connecting
@@ -36,7 +35,7 @@ package main
 
 import (
     "log"
-    tdengine "github.com/thinkgos/tdengine-gorm"
+    tdengine "github.com/thinkgos/tdengine-gorm/v2"
     "gorm.io/gorm"
 )
 
@@ -62,15 +61,13 @@ An existing `gorm.ConnPool` can be supplied with `Dialect.Conn`.
 ### DSN format
 
 ```text
-[user[:password]@]ws(host:port[,host:port])/database[?parameter=value]
+[user[:password]@]tcp(host:port[,host:port])/database
 ```
 
 Examples:
 
 ```text
-root:taosdata@ws(127.0.0.1:6041)/gorm_test
-root:taosdata@ws(adapter-1:6041,adapter-2:6041)/gorm_test
-root:taosdata@wss(tdengine.example.com:6041)/gorm_test?skipVerify=true
+root:taosdata@tcp(127.0.0.1:6030)/gorm_test?serverVersion=2.6.0.12
 ```
 
 td-go supports user, password, database, timeout, TLS, reconnect, and token parameters. The legacy driver-go parameters `loc`, `enableCompression`, `chanLength`, and `serverVersion` are not supported; use `timezone` for timezone configuration.
@@ -190,11 +187,10 @@ The dialect does not support `AutoMigrate`, schema changes, dropping tables/colu
 
 ```bash
 go run ./example
-TDENGINE_DSN='root:taosdata@ws(127.0.0.1:6141)/' go run ./example
+TDENGINE_DSN='root:taosdata@tcp(127.0.0.1:6330)/?serverVersion=2.6.0.12' go run ./example
 
 go test ./clause/... ./utils/...
-TDENGINE_TEST_DSN='root:taosdata@ws(127.0.0.1:6141)/' go test ./...
-TDENGINE_TEST_DSN='root:taosdata@ws(127.0.0.1:6241)/' go test ./...
+TDENGINE_TEST_DSN='root:taosdata@tcp(127.0.0.1:6330)/?serverVersion=2.6.0.12' go test ./...
 ```
 
 ## License

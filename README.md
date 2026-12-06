@@ -4,10 +4,12 @@ TDengine 的 GORM 方言适配器，支持普通 GORM 查询/写入，以及超�
 
 [English documentation](./README.en.md)
 
+这是 TDengine 2.6.x 模块，请使用 `github.com/thinkgos/tdengine-gorm/v2` 导入。
+
 ## 特性
 
 - 实现 `gorm.Dialector`，可直接传给 `gorm.Open`。
-- 基于 `github.com/maczh/td-go/driver` 的 taosadapter WebSocket SQL 接口。
+- 基于 `github.com/maczh/td-go/v2/driver` 的 TDengine 2.x native TCP 协议。
 - 支持 `CREATE STABLE`、`USING`、`WINDOW`、`FILL`、`SLIMIT`。
 - 自动关闭 GORM 默认事务、嵌套事务和外键迁移约束。
 
@@ -17,16 +19,13 @@ TDengine 的 GORM 方言适配器，支持普通 GORM 查询/写入，以及超�
 | --- | --- |
 | Go | 1.22+ |
 | GORM | v1.31.2 |
-| td-go | v1.0.0 |
-| TDengine 3.3.x | 已验证 |
-| TDengine 3.4.x | 已验证 |
-
-TDengine 2.6 的 WebSocket SQL 路径是 `/rest/ws`，而 `td-go/driver v1.0.0` 固定使用 `/ws`，当前 `database/sql` 驱动不能直接连接 TDengine 2.6。需要等待 td-go 提供可配置 WebSocket 路径，或使用专用 2.6 driver。
+| td-go | v2.0.1 |
+| TDengine 2.6.x | 目标版本 |
 
 ## 安装
 
 ```bash
-go get github.com/thinkgos/tdengine-gorm
+go get github.com/thinkgos/tdengine-gorm/v2
 ```
 
 ## 连接
@@ -36,7 +35,7 @@ package main
 
 import (
     "log"
-    tdengine "github.com/thinkgos/tdengine-gorm"
+    tdengine "github.com/thinkgos/tdengine-gorm/v2"
     "gorm.io/gorm"
 )
 
@@ -62,15 +61,13 @@ tdengine.DefaultDriverName
 ### DSN 格式
 
 ```text
-[user[:password]@]ws(host:port[,host:port])/database[?parameter=value]
+[user[:password]@]tcp(host:port[,host:port])/database
 ```
 
 示例：
 
 ```text
-root:taosdata@ws(127.0.0.1:6041)/gorm_test
-root:taosdata@ws(adapter-1:6041,adapter-2:6041)/gorm_test
-root:taosdata@wss(tdengine.example.com:6041)/gorm_test?skipVerify=true
+root:taosdata@tcp(127.0.0.1:6030)/gorm_test?serverVersion=2.6.0.12
 ```
 
 当前 td-go 支持用户、密码、数据库、超时、TLS、重连和 token 等参数。旧 driver-go 的 `loc`、`enableCompression`、`chanLength`、`serverVersion` 参数不支持；时区请使用 `timezone`。
@@ -190,11 +187,10 @@ err := db.Table("stb_reading").
 
 ```bash
 go run ./example
-TDENGINE_DSN='root:taosdata@ws(127.0.0.1:6141)/' go run ./example
+TDENGINE_DSN='root:taosdata@tcp(127.0.0.1:6330)/?serverVersion=2.6.0.12' go run ./example
 
 go test ./clause/... ./utils/...
-TDENGINE_TEST_DSN='root:taosdata@ws(127.0.0.1:6141)/' go test ./...
-TDENGINE_TEST_DSN='root:taosdata@ws(127.0.0.1:6241)/' go test ./...
+TDENGINE_TEST_DSN='root:taosdata@tcp(127.0.0.1:6330)/?serverVersion=2.6.0.12' go test ./...
 ```
 
 ## 许可证

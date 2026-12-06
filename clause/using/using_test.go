@@ -3,8 +3,8 @@ package using_test
 import (
 	"testing"
 
-	"github.com/thinkgos/tdengine-gorm/clause/tests"
-	"github.com/thinkgos/tdengine-gorm/clause/using"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/tests"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/using"
 	"gorm.io/gorm/clause"
 )
 

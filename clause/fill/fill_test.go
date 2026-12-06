@@ -3,9 +3,9 @@ package fill_test
 import (
 	"testing"
 
-	"github.com/thinkgos/tdengine-gorm/clause/fill"
-	"github.com/thinkgos/tdengine-gorm/clause/tests"
-	"github.com/thinkgos/tdengine-gorm/clause/window"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/fill"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/tests"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/window"
 
 	"gorm.io/gorm/clause"
 )

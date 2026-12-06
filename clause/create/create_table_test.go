@@ -3,8 +3,8 @@ package create_test
 import (
 	"testing"
 
-	"github.com/thinkgos/tdengine-gorm/clause/create"
-	"github.com/thinkgos/tdengine-gorm/clause/tests"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/create"
+	"github.com/thinkgos/tdengine-gorm/v2/clause/tests"
 
 	"gorm.io/gorm/clause"
 )

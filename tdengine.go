@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/maczh/td-go/driver"
-	"github.com/thinkgos/tdengine-gorm/utils"
+	"github.com/maczh/td-go/v2/driver"
+	"github.com/thinkgos/tdengine-gorm/v2/utils"
 	"gorm.io/gorm"
 	"gorm.io/gorm/callbacks"
 	"gorm.io/gorm/clause"
