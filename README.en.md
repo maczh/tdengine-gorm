@@ -4,6 +4,8 @@ A TDengine dialect for [GORM](https://gorm.io/), supporting normal GORM queries 
 
 [中文文档](./README.md)
 
+This is the TDengine 3.x module. Import it as `github.com/thinkgos/tdengine-gorm/v3`.
+
 ## Features
 
 - Implements `gorm.Dialector` for `gorm.Open`.
@@ -17,16 +19,14 @@ A TDengine dialect for [GORM](https://gorm.io/), supporting normal GORM queries 
 | --- | --- |
 | Go | 1.22+ |
 | GORM | v1.31.2 |
-| td-go | v1.0.0 |
+| td-go | v3.0.0 |
 | TDengine 3.3.x | Verified |
 | TDengine 3.4.x | Verified |
-
-TDengine 2.6 exposes SQL WebSocket at `/rest/ws`, while `td-go/driver v1.0.0` uses `/ws`. The current `database/sql` driver therefore cannot connect directly to TDengine 2.6. This requires a configurable WebSocket path in td-go or a dedicated 2.6 driver.
 
 ## Installation
 
 ```bash
-go get github.com/thinkgos/tdengine-gorm
+go get github.com/thinkgos/tdengine-gorm/v3
 ```
 
 ## Connecting
@@ -36,7 +36,7 @@ package main
 
 import (
     "log"
-    tdengine "github.com/thinkgos/tdengine-gorm"
+tdengine "github.com/thinkgos/tdengine-gorm/v3"
     "gorm.io/gorm"
 )
 

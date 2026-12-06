@@ -3,8 +3,8 @@ package slimit_test
 import (
 	"testing"
 
-	"github.com/thinkgos/tdengine-gorm/clause/slimit"
-	"github.com/thinkgos/tdengine-gorm/clause/tests"
+	"github.com/thinkgos/tdengine-gorm/v3/clause/slimit"
+	"github.com/thinkgos/tdengine-gorm/v3/clause/tests"
 
 	"gorm.io/gorm/clause"
 )

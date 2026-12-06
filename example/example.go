@@ -7,11 +7,11 @@ import (
 	"os"
 	"time"
 
-	tdengine_gorm "github.com/thinkgos/tdengine-gorm"
-	"github.com/thinkgos/tdengine-gorm/clause/create"
-	"github.com/thinkgos/tdengine-gorm/clause/fill"
-	"github.com/thinkgos/tdengine-gorm/clause/using"
-	"github.com/thinkgos/tdengine-gorm/clause/window"
+	tdengine_gorm "github.com/thinkgos/tdengine-gorm/v3"
+	"github.com/thinkgos/tdengine-gorm/v3/clause/create"
+	"github.com/thinkgos/tdengine-gorm/v3/clause/fill"
+	"github.com/thinkgos/tdengine-gorm/v3/clause/using"
+	"github.com/thinkgos/tdengine-gorm/v3/clause/window"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )

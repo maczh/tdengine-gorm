@@ -4,6 +4,8 @@ TDengine 的 GORM 方言适配器，支持普通 GORM 查询/写入，以及超�
 
 [English documentation](./README.en.md)
 
+This is the TDengine 3.x module. Import it as `github.com/thinkgos/tdengine-gorm/v3`.
+
 ## 特性
 
 - 实现 `gorm.Dialector`，可直接传给 `gorm.Open`。
@@ -17,16 +19,14 @@ TDengine 的 GORM 方言适配器，支持普通 GORM 查询/写入，以及超�
 | --- | --- |
 | Go | 1.22+ |
 | GORM | v1.31.2 |
-| td-go | v1.0.0 |
+| td-go | v3.0.0 |
 | TDengine 3.3.x | 已验证 |
 | TDengine 3.4.x | 已验证 |
-
-TDengine 2.6 的 WebSocket SQL 路径是 `/rest/ws`，而 `td-go/driver v1.0.0` 固定使用 `/ws`，当前 `database/sql` 驱动不能直接连接 TDengine 2.6。需要等待 td-go 提供可配置 WebSocket 路径，或使用专用 2.6 driver。
 
 ## 安装
 
 ```bash
-go get github.com/thinkgos/tdengine-gorm
+go get github.com/thinkgos/tdengine-gorm/v3
 ```
 
 ## 连接
@@ -36,7 +36,7 @@ package main
 
 import (
     "log"
-    tdengine "github.com/thinkgos/tdengine-gorm"
+tdengine "github.com/thinkgos/tdengine-gorm/v3"
     "gorm.io/gorm"
 )
 
